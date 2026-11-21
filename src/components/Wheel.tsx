@@ -31,11 +31,7 @@ const colors2 = [
 //BUG: Handle really long names as the winner
 //
 function Wheel({ data }: Data) {
-	//TODO: fix spacing so that it takes as much space as the wheel
-	//circle saying the wheel needs at least two entries:
-	//currently: {
-	//	list them
-	//}
+	//TODO: perhaps make circle saying the wheel needs at least two entries:
 	if (data.length < 2) return (
 		<div id="no-wheel">
 			<h1>
@@ -50,13 +46,15 @@ function Wheel({ data }: Data) {
 	const [rotation, setRotation] = useState(0);
 	const [spinning, setSpinning] = useState(false);
 
-	//returns the angle of the winning segment (where teh pointer points to)
+	//returns the index of the winning slice
 	const winner = (() => {
-		//normalize so 0° = pointer at top, rotating clockwise
-		const normalized = 360 - (rotation % 360);
-
-		//return whatever angle is within the pointed arc
-		return Math.floor(normalized / sliceAngleLength) % data.length;
+		//INFO: we need to find the slice from the angle given:
+		//given a rotation, need to do % 360 to put in proper range
+		//multiply by inverse of sliceAngleLength (i.e. data.length / 360)
+		//turning it into a value within the range of [0,data.length] (the inverse slice)
+		//yields the actual slice we want when subtracted from data.length 
+		//but we want to keep it in range [0, data.length - 1] so we % data.length
+		return Math.floor(data.length - data.length * (rotation % 360) / 360) % data.length;
 	})();
 
 	//spins the svg
