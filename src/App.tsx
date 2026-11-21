@@ -159,7 +159,6 @@ function App() {
 		myWheel = data.items.filter((item) => checked[item.label]);
 
 		//TODO: handle the checkbox better. maybe balance the amount of entries that are in each colmn so its more balanced
-		//BUG: Handle really long names as the winner
 		return (
 			<>
 				<Wheel data={myWheel} />

@@ -52,7 +52,7 @@ function Wheel({ data }: Data) {
 		//given a rotation, need to do % 360 to put in proper range
 		//multiply by inverse of sliceAngleLength (i.e. data.length / 360)
 		//turning it into a value within the range of [0,data.length] (the inverse slice)
-		//yields the actual slice we want when subtracted from data.length 
+		//yielding the actual slice we want when subtracted from data.length 
 		//but we want to keep it in range [0, data.length - 1] so we % data.length
 		return Math.floor(data.length - data.length * (rotation % 360) / 360) % data.length;
 	})();
