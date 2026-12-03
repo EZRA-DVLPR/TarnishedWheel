@@ -31,6 +31,12 @@ const colors2 = [
 //BUG: Handle really long names as the winner
 //
 function Wheel({ data }: Data) {
+	//length of arc that the slice will cover in degrees
+	const sliceAngleLength = 360 / data.length;
+
+	const [rotation, setRotation] = useState(0);
+	const [spinning, setSpinning] = useState(false);
+
 	//TODO: perhaps make circle saying the wheel needs at least two entries:
 	if (data.length < 2) return (
 		<div id="no-wheel">
@@ -39,12 +45,6 @@ function Wheel({ data }: Data) {
 			</h1>
 		</div>
 	);
-
-	//length of arc that the slice will cover in degrees
-	const sliceAngleLength = 360 / data.length;
-
-	const [rotation, setRotation] = useState(0);
-	const [spinning, setSpinning] = useState(false);
 
 	//returns the index of the winning slice
 	const winner = (() => {
