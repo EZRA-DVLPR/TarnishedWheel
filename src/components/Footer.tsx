@@ -33,17 +33,6 @@ function Footer() {
 								EZRA-DVLPR [at] protonmail.com
 							</a>
 						</li>
-						<li>
-							{/*TODO: Fix the link */}
-							<a
-								href="https://ezra-dvlpr.com/blog"
-								target="_blank"
-								rel="noreferrer"
-							>
-								<FaDiscord />
-								Discord
-							</a>
-						</li>
 					</ul>
 				</div>
 				<div>
